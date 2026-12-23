@@ -1,23 +1,171 @@
-.navbar-default {
-    background-image: url("images/nav.background.png");
-    background-repeat: no-repeat;
-    background-size: 100%;
+:root {
+  --background: #fafbfc;
+  --surface: #ffffff;
+  --text: #334155;
+  --heading: #1e293b;
+  --accent: #0f766e;
+  --border: #e2e8f0;
 }
 
+/* General appearance */
+
 body {
-  background-image: url("images/background.png");
+  background: var(--background);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont,
+               "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Page layout */
+
+.main-container {
+  max-width: 1100px !important;
+  padding-left: 25px;
+  padding-right: 25px;
+}
+
+/* Navigation bar */
+
+.navbar-default {
+  background: var(--surface);
+  border: none;
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.navbar .container {
+  width: auto;
+  max-width: 1100px;
+}
+
+.navbar-default .navbar-brand,
+.navbar-default .navbar-brand:hover {
+  color: var(--heading);
+  font-weight: 700;
+  font-size: 19px;
+}
+
+.navbar-default .navbar-nav > li > a {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.navbar-default .navbar-nav > li > a:hover,
+.navbar-default .navbar-nav > li > a:focus,
+.navbar-default .navbar-nav > .active > a,
+.navbar-default .navbar-nav > .active > a:hover,
+.navbar-default .navbar-nav > .active > a:focus {
+  background: #f0fdfa;
+  color: var(--accent);
+}
+
+.navbar-default .navbar-toggle .icon-bar {
+  background-color: var(--heading);
+}
+
+/* Headings */
+
+h1, h2, h3, h4 {
+  color: var(--heading);
+  font-weight: 650;
+  line-height: 1.3;
 }
 
 h1 {
-  line-height: 1;
+  font-size: 32px;
+  letter-spacing: -0.8px;
+  margin-bottom: 20px;
 }
 
+h2 {
+  font-size: 24px;
+  letter-spacing: -0.4px;
+  margin-bottom: 12px;
+}
+
+h3 {
+  font-size: 20px;
+}
+
+/* Links */
+
+a {
+  color: var(--accent);
+  transition: color 0.15s ease;
+}
+
+a:hover {
+  color: #115e59;
+}
+
+/* Latest News panel */
+
+div[style*="yellowgreen"] {
+  background: var(--surface);
+  border: 1px solid var(--border) !important;
+  border-radius: 12px;
+  padding: 20px;
+  height: 420px !important;
+  width: 100% !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+  font-size: 14px;
+  line-height: 1.6;
+  scrollbar-width: thin;
+}
+
+div[style*="yellowgreen"] b {
+  color: var(--accent);
+}
+
+/* Images */
+
+img {
+  max-width: 100%;
+}
+
+/* Section dividers */
+
+hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 40px 0;
+}
+
+/* Footer */
+
 footer {
-	position: static;
-	bottom:0;
-	width: 100%;
-	height: auto;
-	background: url("images/nav.background.png");
-	background-repeat: no-repeat;
-	background-size: 100%;
+  position: static;
+  width: 100%;
+  background: #1e293b;
+  color: #e2e8f0;
+  font-size: 14px;
+}
+
+footer .row {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Mobile layout */
+
+@media (max-width: 767px) {
+  .main-container {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  h1 {
+    font-size: 28px;
+  }
+
+  h2 {
+    font-size: 22px;
+  }
+
+  body {
+    font-size: 15px;
+  }
 }
